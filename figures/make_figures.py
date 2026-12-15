@@ -22,12 +22,12 @@ box(14, 43, 72, 7.5, "Harmonise fields (text, label, scam type, language)\nand r
 arrow(40, 43, 24.5, 37.5); arrow(60, 43, 75.5, 37.5)
 ax.add_patch(FancyBboxPatch((2, 33), 45, 4.5, boxstyle="square,pad=0", fc=OR.replace("cd","cd"), ec=ORE, lw=1.8)); 
 box(2, 33, 45, 4.5, "Synthetic pool", "#8a5a00", ORE, bold=True, tc="white")
-box(2, 25.5, 45, 7.5, "Synthetic_Tier_C rows + whole audited dataset\n(overlaps with real pool removed)", OR, ORE, fs=9)
+box(2, 25.5, 45, 7.5, "Synthetic_Tier_C rows + whole audited dataset\n5,300 messages (1,801 scams)", OR, ORE, fs=9)
 box(53, 33, 45, 4.5, "Real pool", "#1f4e79", BE, bold=True, tc="white")
-box(53, 25.5, 45, 7.5, "Real-source rows: Smishing_Dataset, UCI SMS,\nKaggle_Hindi_Merged, Indian_Cyber_Scam_Hinglish", B, BE, fs=9)
+box(53, 25.5, 45, 7.5, "Real-source rows of ScamShield (4 collections)\n81,959 messages (30,078 scams)", B, BE, fs=9)
 arrow(24.5, 25.5, 24.5, 21.5); arrow(75.5, 25.5, 75.5, 21.5)
-box(2, 15.5, 45, 6, "70/30 split, seed 1; train capped at 20,000", OR, ORE, fs=9)
-box(53, 15.5, 45, 6, "70/30 split, seed 1 (stratified by label, language)", B, BE, fs=9)
+box(2, 15.5, 45, 6, "70/30 split, seed 1:\n3,710 train / 1,590 test", OR, ORE, fs=9)
+box(53, 15.5, 45, 6, "70/30 split, seed 1:\n20,000 train (sampled) / 24,588 test", B, BE, fs=9)
 arrow(24.5, 15.5, 35, 12); arrow(75.5, 15.5, 65, 12)
 box(10, 4.5, 80, 7.5, "Detectors: TF-IDF + logistic regression, MuRIL, XLM-R (each trained on synthetic OR real data)\nQwen2.5-7B-Instruct zero-shot (no training)  →  every model tested on BOTH test sets", PU, PUE, fs=9.2)
 ax.text(50, 1.2, "Metrics: macro F1, scam recall, false-alarm rate on genuine messages; drop = synthetic F1 − real F1; breakdown by language and scam type",
