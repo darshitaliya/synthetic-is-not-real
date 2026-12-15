@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.csv
+!scripts/data_template.csv
+runs/

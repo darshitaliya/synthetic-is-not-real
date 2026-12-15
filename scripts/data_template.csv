@@ -1,0 +1,5 @@
+id,text,label,scam_type,language
+1,"Dear customer your SBI KYC is pending, update now at <URL> or account will be blocked",1,kyc,english
+2,"Aapka electricity connection aaj raat 9:30 baje kaat diya jayega. Turant call kare <PHONE>",1,other,hinglish
+3,"Your OTP for login is <OTP>. Do not share it with anyone. -HDFC Bank",0,none,english
+4,"आपका पार्सल डिलीवर हो गया है। धन्यवाद",0,none,hindi
