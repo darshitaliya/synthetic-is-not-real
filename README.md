@@ -30,6 +30,11 @@ No raw personal data is stored in this repository.
 | `scripts/` | The same steps as separate command-line scripts, plus tools to anonymise and label your own collected messages |
 | `figures/` | Paper figures and the script that draws them |
 | `results/` | Result tables from the reported run (single run, seed 1) |
+| `app/` | **Satark**, a research-prototype web app (register, log in, check a message, see reasons and accuracy). See [`app/README.md`](app/README.md) |
+
+## Satark app (prototype)
+
+`app/` holds a working web app that shows how a real-trained detector could warn users: secure accounts (bcrypt passwords, server-side sessions, CSRF protection, rate limits and lockout), an SQLite database, a message checker that explains its warnings, and a screen with the paper's measured accuracy. It has not been tested with users, and by default it runs a demo rule engine rather than the paper's model. Setup and the security design are in [`app/README.md`](app/README.md).
 
 ## Detectors
 

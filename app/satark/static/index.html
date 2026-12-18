@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satark: scam message checker</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<main class="phone" id="app">
+  <!-- Auth -->
+  <section id="view-auth" class="view" hidden>
+    <div class="auth">
+      <div class="brand"><span class="shield" aria-hidden="true"></span><h1>Satark</h1></div>
+      <p class="muted">Check suspicious text messages in English, Hindi and Hinglish.</p>
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="chip active" role="tab" type="button">Log in</button>
+        <button id="tab-register" class="chip" role="tab" type="button">Create account</button>
+      </div>
+      <form id="form-auth" class="card form" novalidate>
+        <label id="row-name" hidden>Name<input id="in-name" name="name" autocomplete="name" maxlength="80"></label>
+        <label>E-mail<input id="in-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<input id="in-password" name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
+        <p id="pw-help" class="hint" hidden>At least 10 characters, with letters and numbers.</p>
+        <p id="auth-error" class="error" role="alert"></p>
+        <button id="btn-auth" class="primary" type="submit">Log in</button>
+      </form>
+      <p class="hint">Your password is stored only as a salted bcrypt hash. Sessions use secure, HTTP-only cookies.</p>
+    </div>
+  </section>
+
+  <!-- Inbox -->
+  <section id="view-inbox" class="view" hidden>
+    <header class="top">
+      <div class="brand"><span class="shield" aria-hidden="true"></span><h1>Satark</h1></div>
+      <span id="hello" class="muted small"></span>
+    </header>
+    <a href="#model" class="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b>Protection on</b><br><span id="engine-line" class="small">Checking engine</span></span>
+    </a>
+    <form id="form-check" class="card form">
+      <label>Sender<input id="in-sender" maxlength="60" placeholder="e.g. +91 98xxx xxx21 or AX-BANK"></label>
+      <label>Message<textarea id="in-text" rows="3" maxlength="2000" required placeholder="Paste the message you received"></textarea></label>
+      <p id="check-error" class="error" role="alert"></p>
+      <button class="primary" type="submit">Check message</button>
+    </form>
+    <div class="tabs" id="filters">
+      <button class="chip active" data-f="all" type="button">All <span id="c-all">0</span></button>
+      <button class="chip" data-f="warn" type="button">Warnings <span id="c-warn">0</span></button>
+      <button class="chip" data-f="safe" type="button">Safe <span id="c-safe">0</span></button>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="muted center" hidden>No messages checked yet.</p>
+  </section>
+
+  <!-- Detail -->
+  <section id="view-detail" class="view" hidden>
+    <header class="top"><a href="#inbox" class="back" aria-label="Back to inbox">‹</a><div><h1 id="d-sender" class="h2"></h1><span class="muted small" id="d-time"></span></div></header>
+    <div class="bubble" id="d-text"></div>
+    <div id="d-verdict" class="card"></div>
+    <div id="d-cues" class="card"></div>
+    <p id="d-saved" class="note" hidden></p>
+    <div class="actions">
+      <button id="btn-report" class="danger" type="button">Block and report</button>
+      <button id="btn-safe" class="ghost" type="button">It’s safe</button>
+    </div>
+    <button id="btn-delete" class="link" type="button">Delete this message</button>
+  </section>
+
+  <!-- Model -->
+  <section id="view-model" class="view" hidden>
+    <header class="top"><div><h1>How well it works</h1><span class="muted small" id="m-sub"></span></div></header>
+    <div class="grid2">
+      <div class="card stat"><span class="small muted">Scams caught</span><b id="m-recall" class="big blue"></b><span id="m-recall-ci" class="small muted"></span></div>
+      <div class="card stat"><span class="small muted">False alarms</span><b id="m-far" class="big orange"></b><span id="m-far-ci" class="small muted"></span></div>
+    </div>
+    <div class="card"><h2>Accuracy by language</h2><div id="m-langs"></div><p class="small muted">Macro F1 on real messages.</p></div>
+    <div class="card"><h2>Out of 1,000 messages with 100 scams</h2><div class="grid3" id="m-1000"></div></div>
+    <div class="card warnbox"><h2>Why real training data matters</h2><p id="m-syn"></p></div>
+    <p id="m-engine" class="note"></p>
+  </section>
+
+  <!-- Settings -->
+  <section id="view-settings" class="view" hidden>
+    <header class="top"><h1>Settings</h1></header>
+    <form id="form-settings" class="card form">
+      <fieldset><legend>Warning level</legend>
+        <label class="radio"><input type="radio" name="level" value="strict"> <span><b>Strict</b><br><span class="small muted">More warnings, more false alarms. Not yet tested.</span></span></label>
+        <label class="radio"><input type="radio" name="level" value="balanced"> <span><b>Balanced (recommended)</b><br><span class="small muted">The setting evaluated in the paper.</span></span></label>
+        <label class="radio"><input type="radio" name="level" value="relaxed"> <span><b>Relaxed</b><br><span class="small muted">Fewer warnings, more missed scams. Not yet tested.</span></span></label>
+      </fieldset>
+      <label class="radio"><input type="checkbox" id="in-store"> <span><b>Keep my checked messages</b><br><span class="small muted">Turning this off deletes your saved history.</span></span></label>
+      <p id="settings-msg" class="note" role="status"></p>
+      <button class="primary" type="submit">Save settings</button>
+    </form>
+    <div class="card helpline"><b>Lost money to a scam?</b><br>Call the national cyber-crime helpline 1930 as soon as possible.</div>
+    <button id="btn-logout" class="ghost" type="button">Log out</button>
+    <details class="card"><summary>Delete my account</summary>
+      <form id="form-delete" class="form"><label>Confirm password<input id="in-del-pw" type="password" autocomplete="current-password" maxlength="72" required></label>
+      <p id="del-error" class="error" role="alert"></p><button class="danger" type="submit">Delete account and all data</button></form>
+    </details>
+  </section>
+
+  <nav id="nav" class="nav" hidden>
+    <a href="#inbox" data-v="inbox">Inbox</a><a href="#model" data-v="model">Accuracy</a><a href="#settings" data-v="settings">Settings</a>
+  </nav>
+</main>
+</body>
+</html>

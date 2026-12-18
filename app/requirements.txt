@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+bcrypt>=4.1
+pydantic>=2.5
+# For tests
+pytest>=8
+httpx>=0.27
+# Optional: load the trained classifier (set SATARK_MODEL_DIR)
+# transformers>=4.40
+# torch>=2.2
